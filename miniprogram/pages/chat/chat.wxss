@@ -1,0 +1,292 @@
+.layout {
+  min-height: 100vh;
+  padding: 20rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.left {
+  width: 220rpx;
+  padding: 16rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.me-box {
+  margin-bottom: 16rpx;
+}
+
+.me-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.me-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #eef4ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+}
+
+.me-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.caption {
+  font-size: 24rpx;
+  color: #7a8799;
+  margin-bottom: 8rpx;
+}
+
+.my-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.my-id {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #8c9ab0;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 8rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+}
+
+.status.ok {
+  background: #e8f8ee;
+  color: #1a9c4e;
+}
+
+.status.offline {
+  background: #f7ebeb;
+  color: #d64848;
+}
+
+.profile-btn {
+  margin-top: 10rpx;
+}
+
+.user-list {
+  flex: 1;
+  min-height: 0;
+}
+
+.user-item {
+  margin-bottom: 8rpx;
+  padding: 14rpx 12rpx;
+  border-radius: 12rpx;
+  background: #f6f9ff;
+}
+
+.user-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-left {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.user-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #e9f1ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+}
+
+.user-name {
+  font-size: 28rpx;
+}
+
+.pin-mark {
+  font-size: 18rpx;
+  color: #1677ff;
+  background: #e8f1ff;
+  padding: 3rpx 8rpx;
+  border-radius: 999rpx;
+}
+
+.badge {
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 20rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-preview {
+  margin-top: 6rpx;
+  color: #7f8ca0;
+  font-size: 22rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-item.active {
+  background: #e7f0ff;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.chat-head {
+  height: 80rpx;
+  padding: 0 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.conn-tip {
+  font-size: 22rpx;
+  color: #7f8ca0;
+}
+
+.msg-list {
+  flex: 1;
+  min-height: 0;
+  padding: 20rpx;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 14rpx;
+}
+
+.msg-row.me {
+  justify-content: flex-end;
+}
+
+.msg-avatar {
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: #ecf2ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8rpx;
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 14rpx 16rpx;
+  border-radius: 14rpx;
+}
+
+.bubble-me {
+  background: #2f86ff;
+  color: #fff;
+}
+
+.bubble-peer {
+  background: #f7f9fd;
+  border: 1px solid #dde6f2;
+}
+
+.bubble-recalled {
+  background: #f2f4f8;
+  border-color: #e0e5ef;
+}
+
+.recalled-text {
+  color: #8a93a5;
+  font-style: italic;
+}
+
+.meta {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  opacity: 0.8;
+}
+
+.send-bar {
+  height: 96rpx;
+  padding: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.send-input {
+  flex: 1;
+  border: 1px solid #d7dfec;
+  border-radius: 10rpx;
+  height: 72rpx;
+  padding: 0 16rpx;
+}
+
+.send-btn {
+  width: 120rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 10rpx;
+}
+
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 24, 38, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.profile-modal {
+  width: 520rpx;
+  padding: 24rpx;
+}
+
+.modal-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.modal-input {
+  border: 1px solid #d9e2ef;
+  border-radius: 10rpx;
+  height: 72rpx;
+  padding: 0 14rpx;
+  margin-bottom: 12rpx;
+}
+
+.modal-actions {
+  margin-top: 8rpx;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10rpx;
+}

@@ -1,0 +1,11 @@
+page {
+  background: #f5f7fb;
+  color: #1f2d3d;
+  font-size: 28rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 45, 61, 0.08);
+}

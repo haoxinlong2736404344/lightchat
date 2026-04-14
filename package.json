@@ -1,0 +1,23 @@
+{
+  "name": "light-chat",
+  "version": "1.0.0",
+  "description": "Realtime chat app with web and WeChat mini program",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:mp": "node mp-server.js"
+  },
+  "keywords": [
+    "chat",
+    "socket.io",
+    "light-chat"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.19.2",
+    "socket.io": "^4.8.1",
+    "ws": "^8.18.0"
+  }
+}

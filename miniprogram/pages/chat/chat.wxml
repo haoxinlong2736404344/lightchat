@@ -1,0 +1,117 @@
+<view class="layout">
+  <view class="left card">
+    <view class="me-box">
+      <view class="caption">当前用户</view>
+      <view class="me-line">
+        <text class="me-avatar">{{ myAvatar || "🙂" }}</text>
+        <view class="me-text">
+          <view class="my-name">{{ myDisplayName || username }}</view>
+          <view class="my-id">账号：{{ username }}</view>
+        </view>
+      </view>
+      <view class="status {{ connected ? 'ok' : 'offline' }}">
+        {{ connected ? '已连接' : '未连接' }}
+      </view>
+      <button class="profile-btn" size="mini" bindtap="openProfileModal">编辑资料</button>
+    </view>
+
+    <view class="caption">在线联系人</view>
+    <scroll-view class="user-list" scroll-y="true">
+      <block wx:for="{{ users }}" wx:key="username">
+        <view
+          class="user-item {{ activePeer === item.username ? 'active' : '' }}"
+          data-user="{{ item.username }}"
+          bindtap="selectPeer"
+          bindlongpress="onUserLongPress"
+        >
+          <view class="user-main">
+            <view class="user-left">
+              <text class="user-avatar">{{ item.avatar }}</text>
+              <text class="user-name">{{ item.displayName }}</text>
+              <text wx:if="{{ item.pinned }}" class="pin-mark">置顶</text>
+            </view>
+            <text wx:if="{{ item.unread > 0 }}" class="badge">{{ item.unread }}</text>
+          </view>
+          <view class="user-preview">{{ item.lastText || "暂无消息" }}</view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <view class="right">
+    <view class="chat-head card">
+      <view wx:if="{{ activePeer }}">正在和 {{ activePeerDisplayName || activePeer }} 聊天</view>
+      <view wx:else>请选择联系人开始聊天</view>
+      <view class="conn-tip">{{ connected ? "在线" : reconnecting ? "重连中..." : "离线" }}</view>
+    </view>
+
+    <scroll-view class="msg-list card" scroll-y="true" scroll-top="{{ scrollTop }}">
+      <block wx:for="{{ messages }}" wx:key="id">
+        <view class="msg-row {{ item.from === username ? 'me' : 'peer' }}">
+          <text wx:if="{{ item.from !== username }}" class="msg-avatar">{{ item.fromAvatar }}</text>
+          <view
+            class="bubble {{ item.from === username ? 'bubble-me' : 'bubble-peer' }} {{ item.recalled ? 'bubble-recalled' : '' }}"
+            data-id="{{ item.id }}"
+            data-from="{{ item.from }}"
+            data-recalled="{{ item.recalled }}"
+            data-timestamp="{{ item.timestamp }}"
+            bindlongpress="onMessageLongPress"
+          >
+            <view class="content {{ item.recalled ? 'recalled-text' : '' }}">
+              {{ item.recalled ? (item.from === username ? "你撤回了一条消息" : "对方撤回了一条消息") : item.content }}
+            </view>
+            <view class="meta">
+              {{ item.fromDisplayName }} · {{ item.timeText }}
+            </view>
+          </view>
+          <text wx:if="{{ item.from === username }}" class="msg-avatar">{{ item.fromAvatar }}</text>
+        </view>
+      </block>
+    </scroll-view>
+
+    <view class="send-bar card">
+      <input
+        class="send-input"
+        placeholder="输入消息"
+        value="{{ messageInput }}"
+        bindinput="onInputMessage"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+        disabled="{{ !activePeer }}"
+      />
+      <button
+        class="send-btn"
+        type="primary"
+        size="mini"
+        bindtap="sendMessage"
+        disabled="{{ !activePeer }}"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{ profileModalVisible }}" class="mask">
+    <view class="profile-modal card">
+      <view class="modal-title">编辑资料</view>
+      <input
+        class="modal-input"
+        placeholder="昵称（1-20字）"
+        maxlength="20"
+        value="{{ draftDisplayName }}"
+        bindinput="onDisplayNameInput"
+      />
+      <input
+        class="modal-input"
+        placeholder="头像（建议输入emoji，1-4字）"
+        maxlength="4"
+        value="{{ draftAvatar }}"
+        bindinput="onAvatarInput"
+      />
+      <view class="modal-actions">
+        <button size="mini" bindtap="closeProfileModal">取消</button>
+        <button type="primary" size="mini" bindtap="saveProfile">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

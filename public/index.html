@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>轻聊</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">LightChat</div>
+        <div class="me-panel">
+          <div class="label">当前用户</div>
+          <div id="meName" class="me-name">未登录</div>
+        </div>
+        <div class="user-list-title">在线联系人</div>
+        <ul id="userList" class="user-list"></ul>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div id="chatTitle">请选择联系人开始聊天</div>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <footer class="chat-input-bar">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="输入消息后回车或点击发送"
+            disabled
+          />
+          <button id="sendBtn" disabled>发送</button>
+        </footer>
+      </main>
+    </div>
+
+    <div id="loginModal" class="modal">
+      <div class="modal-card">
+        <h2>登录聊天</h2>
+        <p>输入你的昵称，进入聊天大厅</p>
+        <input id="usernameInput" type="text" maxlength="20" placeholder="昵称" />
+        <button id="loginBtn">进入</button>
+        <div id="loginError" class="error"></div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js"></script>
+  </body>
+</html>

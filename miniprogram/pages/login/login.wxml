@@ -1,0 +1,19 @@
+<view class="login-wrap">
+  <view class="card login-card">
+    <view class="title">{{ appName }}</view>
+    <view class="subtitle">输入昵称进入聊天大厅</view>
+
+    <input
+      class="name-input"
+      placeholder="请输入昵称"
+      maxlength="20"
+      value="{{ username }}"
+      bindinput="onInput"
+      confirm-type="done"
+      bindconfirm="onEnter"
+    />
+
+    <button class="enter-btn" type="primary" bindtap="goChat">进入聊天</button>
+    <view class="hint">若连接失败，请确认小程序后端已启动且地址可访问</view>
+  </view>
+</view>

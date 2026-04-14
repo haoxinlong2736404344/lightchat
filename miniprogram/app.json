@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/login/login", "pages/chat/chat"],
+  "window": {
+    "navigationBarTitleText": "轻聊",
+    "navigationBarBackgroundColor": "#1677ff",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fb"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
